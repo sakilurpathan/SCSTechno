@@ -58,7 +58,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="mt-0.5 h-5 w-5 text-primary shrink-0" />
-                <span>A405 Sumel Business Park 10, Saraspur, Ahmedabad, Gujarat 380018</span>
+                <span><strong className="text-foreground">Head Office:</strong> 26, Huma Park, Narol Vatwa Road, Ahmedabad, Gujarat 382440</span>
+              </li>
+              <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                <MapPin className="mt-0.5 h-5 w-5 text-primary shrink-0" />
+                <span><strong className="text-foreground">Branch Office:</strong> A405 Sumel Business Park 10, Saraspur, Ahmedabad, Gujarat 380018</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Phone className="h-5 w-5 text-primary shrink-0" />

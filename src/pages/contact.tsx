@@ -1,9 +1,26 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
+const offices = [
+  {
+    id: "narol",
+    name: "Head Office (Narol)",
+    lines: ["26, Huma Park,", "Narol Vatwa Road, Ahmedabad,", "Gujarat 382440"],
+    query: "26 Huma Park Narol Vatwa Road Ahmedabad Gujarat 382440",
+  },
+  {
+    id: "saraspur",
+    name: "Branch Office (Saraspur)",
+    lines: ["A405 Sumel Business Park 10,", "Saraspur, Ahmedabad,", "Gujarat 380018"],
+    query: "A405 Sumel Business Park 10 Saraspur Ahmedabad Gujarat 380018",
+  },
+];
+
 export default function Contact() {
+  const [activeId, setActiveId] = useState(offices[0].id);
+  const active = offices.find((o) => o.id === activeId)!;
   useEffect(() => {
     document.title = "Contact Us - SCS Techno Services";
   }, []);
@@ -96,27 +113,53 @@ export default function Contact() {
                     SCS
                   </div>
                   <h2 className="font-heading text-2xl font-bold mb-4">SCS Techno Services</h2>
-                  <div className="flex items-start gap-4 text-muted-foreground">
-                    <MapPin className="h-6 w-6 text-primary shrink-0 mt-1" />
-                    <p className="text-lg">
-                      A405 Sumel Business Park 10,<br />
-                      Saraspur, Ahmedabad,<br />
-                      Gujarat 380018
-                    </p>
+                  <div className="space-y-3">
+                    {offices.map((o) => (
+                      <button
+                        key={o.id}
+                        type="button"
+                        onClick={() => setActiveId(o.id)}
+                        aria-pressed={o.id === activeId}
+                        data-testid={`btn-office-${o.id}`}
+                        className={`w-full text-left flex items-start gap-4 rounded-lg border p-4 transition-colors ${
+                          o.id === activeId
+                            ? "border-primary bg-primary/10"
+                            : "border-border hover:border-primary/50"
+                        }`}
+                      >
+                        <MapPin className="h-6 w-6 text-primary shrink-0 mt-1" />
+                        <span className="text-muted-foreground">
+                          <span className="block font-heading font-bold text-foreground mb-1">{o.name}</span>
+                          {o.lines.map((l, i) => (
+                            <span key={i} className="block">{l}</span>
+                          ))}
+                        </span>
+                      </button>
+                    ))}
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(active.query)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-sm text-primary hover:underline pt-1"
+                      data-testid="link-get-directions"
+                    >
+                      Get directions to {active.name} →
+                    </a>
                   </div>
                 </div>
               </div>
               
               <div className="h-[400px] lg:h-auto lg:col-span-2 relative">
                 <iframe
-                  src="https://maps.google.com/maps?q=A405+Sumel+Business+Park+10+Saraspur+Ahmedabad+Gujarat+380018&output=embed"
+                  key={active.id}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(active.query)}&output=embed`}
                   width="100%"
                   height="100%"
                   style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) contrast(80%)' }}
                   allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="SCS Techno Services Map Location"
+                  title={`SCS Techno Services Map - ${active.name}`}
                   className="absolute inset-0"
                   data-testid="iframe-contact-maps"
                 ></iframe>
